@@ -1,0 +1,230 @@
+.atelier-hero {
+  min-height: calc(100vh - 5rem);
+  padding-top: 7rem;
+  padding-bottom: 5rem;
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+}
+
+@media (min-width: 640px) {
+  .atelier-hero {
+    padding-top: 8.5rem;
+    padding-bottom: 7rem;
+  }
+}
+
+.atelier-hero__content {
+  max-width: 58rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Kinetic Entrance Animations */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: kineticReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.delay-100 {
+  animation-delay: 0.1s;
+}
+
+.delay-200 {
+  animation-delay: 0.22s;
+}
+
+.delay-300 {
+  animation-delay: 0.36s;
+}
+
+@keyframes kineticReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
+/* Kicker with hairline accent */
+.atelier-hero__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--color-on-surface-variant);
+}
+
+.atelier-hero__kicker-line {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1px;
+  background-color: var(--color-on-surface-variant);
+  opacity: 0.6;
+}
+
+/* Editorial Title */
+.atelier-hero__title {
+  font-family: var(--font-serif);
+  font-size: 2.75rem;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: var(--tracking-tighter);
+  color: var(--color-on-surface);
+}
+
+@media (min-width: 640px) {
+  .atelier-hero__title {
+    font-size: 4rem;
+    line-height: 1.08;
+  }
+}
+
+@media (min-width: 1024px) {
+  .atelier-hero__title {
+    font-size: 4.75rem;
+  }
+}
+
+/* Grid & Narrative */
+.atelier-hero__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding-top: 0.75rem;
+  align-items: baseline;
+}
+
+@media (min-width: 768px) {
+  .atelier-hero__grid {
+    grid-template-columns: 7fr 5fr;
+    gap: 3.5rem;
+  }
+}
+
+.atelier-hero__bio {
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--color-on-surface-variant);
+}
+
+@media (min-width: 640px) {
+  .atelier-hero__bio {
+    font-size: 1.25rem;
+  }
+}
+
+/* Meta Data Column */
+.atelier-hero__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  font-family: var(--font-sans);
+  border-left: 1px solid var(--color-outline-variant);
+  padding-left: 1.5rem;
+}
+
+.atelier-hero__meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.atelier-hero__meta-lbl {
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--color-on-surface-variant);
+  opacity: 0.9;
+}
+
+.atelier-hero__meta-val {
+  font-size: 0.875rem;
+  color: var(--color-on-surface);
+  font-weight: 500;
+}
+
+.atelier-hero__meta-val--active {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #065f46;
+}
+
+.atelier-hero__live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background-color: #10b981;
+}
+
+/* Actions */
+.atelier-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 1rem;
+}
+
+.atelier-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.75rem 1.6rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.atelier-btn--primary {
+  background-color: var(--color-primary);
+  color: var(--color-bg);
+  border: 1px solid var(--color-primary);
+}
+
+.atelier-btn--primary:hover {
+  background-color: #2c2f2f;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+}
+
+.atelier-btn--secondary {
+  background-color: transparent;
+  color: var(--color-on-surface);
+  border: 1px solid var(--color-outline);
+}
+
+.atelier-btn--secondary:hover {
+  border-color: var(--color-on-surface);
+  transform: translateY(-1px);
+  background-color: rgba(26, 28, 28, 0.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atelier-btn--primary:hover,
+  .atelier-btn--secondary:hover {
+    transform: none;
+  }
+}

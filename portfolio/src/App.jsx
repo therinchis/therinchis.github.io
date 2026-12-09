@@ -1,47 +1,48 @@
-import CustomCursor from './components/CustomCursor';
-import GrainOverlay from './components/GrainOverlay';
+import { motion, useScroll, useSpring } from 'motion/react';
 import Navbar from './components/Navbar';
-import HeroSequence from './components/HeroSequence';
-import Marquee from './components/Marquee';
-import About from './components/About';
-import Skills from './components/Skills';
+import Hero from './components/Hero';
 import Projects from './components/Projects';
+import About from './components/About';
 import Achievement from './components/Achievement';
 import TechStack from './components/TechStack';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import AmbientShader from './components/AmbientShader';
 import './App.css';
 
-const marqueeItems = [
-  'UI/UX Design', 'Graphic Design', 'Figma', 'Blender 3D',
-  'Web Development', 'Prototyping', 'User Research', 'AI Engineering',
-  'Branding', 'Visual Design',
-];
+export default function App() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001
+  });
 
-function App() {
   return (
-    <>
-      <CustomCursor />
-      <GrainOverlay />
+    <div className="atelier-app">
+      {/* Top Ambient Scroll Progress Indicator */}
+      <motion.div
+        className="atelier-scroll-progress"
+        style={{ scaleX }}
+        aria-hidden="true"
+      />
+
+      {/* Living Paper Ambient WebGL Shader */}
+      <AmbientShader />
+
+      {/* Navigation Bar with Apple-Style Mega-Menu Dropdown */}
       <Navbar />
-      <main>
-        <HeroSequence />
-        <Marquee items={marqueeItems} speed={35} />
-        <About />
-        <Skills />
-        <Marquee
-          items={['Oilku', 'Nusaquest', 'SI TA', 'More Coming Soon']}
-          speed={25}
-          separator="—"
-        />
+
+      <main id="main-content">
+        <Hero />
         <Projects />
+        <About />
         <Achievement />
         <TechStack />
         <Contact />
       </main>
+
       <Footer />
-    </>
+    </div>
   );
 }
-
-export default App;

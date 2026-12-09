@@ -1,97 +1,73 @@
-import { useEffect, useRef } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import { motion } from 'motion/react';
+import { ACHIEVEMENTS_DATA } from '../data/projectsData';
 import './Achievement.css';
 
-const achievements = [
-    {
-        year: '2025',
-        title: 'Best Presenter',
-        event: 'Seminar Nasional Penelitian (SEMNASLIT) 2025',
-        org: 'Universitas Muhammadiyah Jakarta',
-        detailLabel: 'Paper',
-        detailText: 'Prediksi Gaji Karyawan dengan Machine Learning menggunakan Teknik Linear Regression dan Decision Tree',
-        link: 'https://www.linkedin.com/posts/rayhan-christian-57b4b5366_umj-machinelearning-semnaslit-activity-7388957462139289600-mkx0?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFrXr-8BtWV9T5Ny8reJdbHow993JQUTkuM',
-    },
-    {
-        year: '2025',
-        title: 'Participant',
-        event: 'Hackfest International UI/UX Competition 2025',
-        org: 'Universitas Ciputra Surabaya',
-        detailLabel: 'Project',
-        detailText: ' Mengembangkan aplikasi UI/UX dengan mengusung tema recycling oil from household. Fokus pada user research dan prototyping.',
-        link: 'https://www.figma.com/proto/E3LGiRf8K56L3tMwGTtRFV/Cosmos_Technology-for-Enviroment_OilKu?node-id=17-737&p=f&t=njEDIzVOs6w9Uxws-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=17%3A737',
-    },
-];
-
 export default function Achievement() {
-    const sectionRef = useRef(null);
+  return (
+    <section className="atelier-section border-atelier" id="recognition">
+      <div className="container">
+        {/* Header */}
+        <motion.div
+          className="atelier-section__header"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <div>
+            <span className="atelier-kicker-tag block">Honors &amp; Citations</span>
+            <h2 className="atelier-section__title">Recognition &amp; Publications</h2>
+          </div>
+          <div className="atelier-recognition__timeline font-mono text-xs uppercase tracking-caps text-on-surface-variant">
+            2025 to 2026
+          </div>
+        </motion.div>
 
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
-                    }
-                });
-            },
-            { threshold: 0.05 }
-        );
-        if (sectionRef.current) observer.observe(sectionRef.current);
-        return () => observer.disconnect();
-    }, []);
-
-    return (
-        <section className="achievement section" id="achievement" ref={sectionRef}>
-            <div className="container">
-                <span className="section-label reveal">Recognition</span>
-                <h2 className="section-heading reveal reveal-delay-1">
-                    Achievement & <em>Experience</em>
-                </h2>
-
-                <div className="achievement__list">
-                    {achievements.map((item, index) => {
-                        const ItemTag = item.link ? 'a' : 'div';
-                        return (
-                            <ItemTag
-                                key={index}
-                                href={item.link}
-                                target={item.link ? "_blank" : undefined}
-                                rel={item.link ? "noopener noreferrer" : undefined}
-                                className={`achievement__item reveal reveal-delay-${index + 2}`}
-                                data-cursor={item.link ? "view" : ""}
-                            >
-                                <div className="achievement__top">
-                                    <span className="achievement__year">{item.year}</span>
-                                    <div className="achievement__badge">
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                                            <path d="M12 15l-3.5 2 .67-3.89L6 10.11l3.91-.57L12 6l2.09 3.54 3.91.57-2.83 2.76.67 3.89L12 15z" />
-                                        </svg>
-                                        <span>{item.title}</span>
-                                    </div>
-                                </div>
-
-                                <h3 className="achievement__event">{item.event}</h3>
-                                <p className="achievement__org">{item.org}</p>
-
-                                <p className="achievement__paper">
-                                    <span className="achievement__paper-label">{item.detailLabel}:</span> "{item.detailText}"
-                                </p>
-
-                                {item.link && (
-                                    <div className="achievement__cta">
-                                        <span>{item.link.includes('figma.com') ? 'View Prototype' : 'View on LinkedIn'}</span>
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                            <line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" />
-                                        </svg>
-                                    </div>
-                                )}
-
-                                <div className="achievement__accent-line" />
-                            </ItemTag>
-                        );
-                    })}
-                </div>
-            </div>
-        </section>
-    );
+        {/* Archival Citation Rows */}
+        <div className="atelier-table">
+          {ACHIEVEMENTS_DATA.map((item, index) => (
+            <motion.div
+              key={index}
+              className="atelier-table__row group"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.55, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <div className="atelier-table__col-year font-mono">
+                {item.year}
+              </div>
+              <div className="atelier-table__col-title">
+                <span className="atelier-table__event group-hover:translate-x-1 transition-transform">
+                  {item.event}
+                </span>
+                <span className="atelier-table__desc">
+                  {item.title}: "{item.paperTitle}"
+                </span>
+              </div>
+              <div className="atelier-table__col-org">
+                {item.org}
+              </div>
+              <div className="atelier-table__col-status">
+                {item.link ? (
+                  <a
+                    href={item.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="atelier-table__link"
+                  >
+                    <span>{item.linkLabel}</span>
+                    <ArrowUpRight size={14} />
+                  </a>
+                ) : (
+                  <span className="atelier-table__badge font-mono">{item.roleBadge}</span>
+                )}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }

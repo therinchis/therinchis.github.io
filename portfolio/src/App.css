@@ -1,7 +1,42 @@
-.app {
+.atelier-app {
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg);
+  color: var(--color-on-surface);
+  position: relative;
+}
+
+/* Subtle Top Scroll Progress Bar */
+.atelier-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--color-on-surface);
+  transform-origin: 0%;
+  z-index: 100;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atelier-scroll-progress {
+    display: none;
+  }
 }
 
 main {
+  flex: 1;
   position: relative;
+  z-index: 10;
+}
+
+/* Defer layout and paint for below-the-fold sections (Modern Web Guidance) */
+#profile,
+#recognition,
+#stack,
+#contact {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
 }

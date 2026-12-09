@@ -1,80 +1,70 @@
-import { useEffect, useRef } from 'react';
+import { motion } from 'motion/react';
+import { TECH_STACK_DATA } from '../data/projectsData';
 import './TechStack.css';
 
-const tools = [
-    { name: 'Photoshop', img: '/images/Adobe_Photoshop_CC_icon.svg (1).png' },
-    { name: 'Illustrator', img: '/images/Adobe_Illustrator_CC_icon.svg.png' },
-    { name: 'Figma', img: '/images/Figma-logo.svg.png' },
-    { name: 'VS Code', img: '/images/Visual_Studio_Code_1.35_icon.svg.png' },
-    { name: 'Antigravity', img: '/images/antigravity.jpg' },
-];
-
-const techStack = [
-    { name: 'HTML', img: '/images/HTML5_logo_and_wordmark.svg.png' },
-    { name: 'CSS', img: '/images/CSS3_logo_and_wordmark.svg.png' },
-    { name: 'JavaScript', img: '/images/JavaScript-logo.png' },
-    { name: 'React', img: '/images/React-icon.svg.png' },
-    { name: 'Laravel', img: '/images/Laravel-Logo.wine.png' },
-    { name: 'PHP', img: '/images/PHP-logo.svg.png' },
-    { name: 'MySQL', img: '/images/MySQL-Logo.wine.png' },
-    { name: 'Java', img: '/images/Java_(programming_language)-Logo.wine.png' },
-    { name: 'Python', img: '/images/Python-logo-notext.svg.png' },
-];
-
 export default function TechStack() {
-    const sectionRef = useRef(null);
+  return (
+    <section className="atelier-section border-atelier" id="stack">
+      <div className="container">
+        {/* Section Header */}
+        <motion.div
+          className="atelier-section__header"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <div>
+            <span className="atelier-kicker-tag block">Repertoire</span>
+            <h2 className="atelier-section__title">Technical Repertoire</h2>
+          </div>
+          <p className="atelier-section__summary">
+            Modern development engines, design system tools, and database frameworks utilized across production systems.
+          </p>
+        </motion.div>
 
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
-                    }
-                });
-            },
-            { threshold: 0.05 }
-        );
-        if (sectionRef.current) observer.observe(sectionRef.current);
-        return () => observer.disconnect();
-    }, []);
+        {/* Stack Categorized Columns */}
+        <div className="atelier-stack-grid">
+          {TECH_STACK_DATA.map((group, groupIdx) => (
+            <motion.div
+              key={groupIdx}
+              className="atelier-stack-col"
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ duration: 0.6, delay: groupIdx * 0.15, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <div className="atelier-stack-col__head">
+                <h3 className="atelier-stack-col__title">
+                  <span className="atelier-stack-col__index font-mono">0{groupIdx + 1}.</span> {group.category}
+                </h3>
+              </div>
 
-    return (
-        <section className="techstack section" id="techstack" ref={sectionRef}>
-            <div className="container">
-                <span className="section-label reveal">Stack</span>
-                <h2 className="section-heading reveal reveal-delay-1">
-                    Tech Stack & <em>Tools</em>
-                </h2>
-
-                <div className="techstack__group reveal reveal-delay-2">
-                    <h3 className="techstack__group-title">Tools</h3>
-                    <div className="techstack__grid">
-                        {tools.map((item) => (
-                            <div key={item.name} className="techstack__item">
-                                <div className="techstack__icon">
-                                    <img src={item.img} alt={item.name} />
-                                </div>
-                                <span className="techstack__name">{item.name}</span>
-                            </div>
-                        ))}
+              <div className="atelier-stack-items">
+                {group.items.map((item) => (
+                  <div key={item.name} className="atelier-stack-item">
+                    <div className="atelier-stack-item__icon-frame">
+                      <img
+                        src={item.icon}
+                        alt={item.name}
+                        className="atelier-stack-item__img"
+                        loading="lazy"
+                        decoding="async"
+                        width="24"
+                        height="24"
+                      />
                     </div>
-                </div>
-
-                <div className="techstack__group reveal reveal-delay-3">
-                    <h3 className="techstack__group-title">Tech Stack</h3>
-                    <div className="techstack__grid">
-                        {techStack.map((item) => (
-                            <div key={item.name} className="techstack__item">
-                                <div className="techstack__icon">
-                                    <img src={item.img} alt={item.name} />
-                                </div>
-                                <span className="techstack__name">{item.name}</span>
-                            </div>
-                        ))}
+                    <div className="atelier-stack-item__text">
+                      <span className="atelier-stack-item__name">{item.name}</span>
+                      <span className="atelier-stack-item__role">{item.role}</span>
                     </div>
-                </div>
-            </div>
-        </section>
-    );
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }

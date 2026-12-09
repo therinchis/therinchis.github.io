@@ -1,62 +1,58 @@
-import { useEffect, useRef } from 'react';
+import { motion } from 'motion/react';
 import './About.css';
 
 export default function About() {
-    const sectionRef = useRef(null);
+  const practiceItems = [
+    {
+      index: '01',
+      title: 'Digital Platforms & Flagships',
+      desc: 'Custom web applications, HR enterprise portals, and academic portfolio platforms engineered with meticulous atomic component structures.'
+    },
+    {
+      index: '02',
+      title: 'Design Systems & UI/UX',
+      desc: 'Design token architecture, SF Pro and classical typographic hierarchies, accessible contrast thresholds, and cohesive multi-screen application flows.'
+    },
+    {
+      index: '03',
+      title: 'Creative Technology & Code',
+      desc: 'Interactive React 19 frontends, Python data processing, Blender 3D asset integration, and lightweight responsive layouts built for durability.'
+    }
+  ];
 
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
-                    }
-                });
-            },
-            { threshold: 0.1 }
-        );
-        if (sectionRef.current) observer.observe(sectionRef.current);
-        return () => observer.disconnect();
-    }, []);
+  return (
+    <section className="atelier-section border-atelier" id="profile">
+      <div className="container">
+        <div className="atelier-practice">
+          <motion.div
+            className="atelier-practice__col-head"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-50px' }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <span className="atelier-kicker-tag block">Practice</span>
+            <h2 className="atelier-section__title">What I Craft</h2>
+          </motion.div>
 
-    return (
-        <section className="about section" id="about" ref={sectionRef}>
-            <div className="container">
-                <span className="section-label reveal">About</span>
-
-                <div className="about__content">
-                    <h2 className="about__headline reveal reveal-delay-1">
-                        Saya percaya bahwa desain yang baik bukan soal estetika —
-                        tetapi tentang <em>menciptakan pengalaman</em> yang bermakna
-                        dan <em>intuitif</em> bagi pengguna.
-                    </h2>
-
-                    <div className="about__bottom reveal reveal-delay-3">
-                        <div className="about__image-wrap">
-                            <img
-                                src="/images/sequence/frame-001.jpg"
-                                alt="Rayhan Christian"
-                                className="about__image"
-                            />
-                        </div>
-
-                        <div className="about__meta">
-                            <div className="about__meta-item">
-                                <span className="about__meta-label">Study</span>
-                                <span className="about__meta-value">Sistem Informasi</span>
-                            </div>
-                            <div className="about__meta-item">
-                                <span className="about__meta-label">University</span>
-                                <span className="about__meta-value">Universitas Pembangunan Jaya</span>
-                            </div>
-                            <div className="about__meta-item">
-                                <span className="about__meta-label">Focus</span>
-                                <span className="about__meta-value">UI/UX & Web Developer</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    );
+          <div className="atelier-practice__col-grid">
+            {practiceItems.map((item, idx) => (
+              <motion.div
+                key={item.index}
+                className="atelier-practice__item group"
+                initial={{ opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-50px' }}
+                transition={{ duration: 0.6, delay: idx * 0.12, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <span className="atelier-practice__index font-mono">{item.index}</span>
+                <h3 className="atelier-practice__name">{item.title}</h3>
+                <p className="atelier-practice__desc">{item.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
