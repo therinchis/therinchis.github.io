@@ -253,6 +253,17 @@ export const PROJECTS_DATA = [
 
 export const ACHIEVEMENTS_DATA = [
   {
+    year: '2026',
+    title: '1st Place Winner',
+    roleBadge: 'NATIONAL COMPETITION',
+    event: 'National English Essay Competition (ESC) 2026',
+    org: 'Universitas Sebelas Maret (UNS)',
+    paperTitle: 'Ethical AI: Hybrid Debiasing ML Pipeline with Explainable AI for Enterprise HR Succession',
+    desc: 'Awarded 1st Place representing Universitas Pembangunan Jaya alongside Serena Mariana Lalang Puling. Engineered a hybrid debiasing Machine Learning pipeline with Explainable AI to eliminate hidden gender bias in enterprise HR talent succession—cutting direct gender bias weighting by 78.9%, achieving 1.0038 DIR parity, and reaching 82.09% model accuracy.',
+    link: 'https://www.linkedin.com/posts/rayhan-christian-57b4b5366_ethicalai-algorithmicfairness-machinelearning-activity-7533796470576246784-89XV',
+    linkLabel: 'View LinkedIn Publication'
+  },
+  {
     year: '2025',
     title: 'Best Presenter',
     roleBadge: 'FIRST PLACE AWARD',

@@ -77,6 +77,7 @@ const NAV_MENUS = {
         title: 'Honors & Awards',
         items: [
           { name: 'Recognition Overview', href: '#recognition', isPrimary: true },
+          { name: 'ESC 2026 — 1st Place Winner', href: '#recognition', desc: 'National English Essay Competition at UNS' },
           { name: 'SEMNASLIT 2025 Best Presenter', href: '#recognition', desc: 'First Place Award for Machine Learning Research' },
           { name: 'Hackfest 2025 Finalist', href: '#recognition', desc: 'International UI/UX Design Competition' },
         ]
@@ -84,6 +85,7 @@ const NAV_MENUS = {
       {
         title: 'Academic Papers',
         items: [
+          { name: 'Ethical AI & Algorithmic Fairness', href: '#recognition', desc: 'Hybrid debiasing ML pipeline with Explainable AI' },
           { name: 'Machine Learning Salary Prediction', href: '#recognition', desc: 'Linear Regression & Decision Tree modeling' },
           { name: 'OilKu Household Bio-Oil Recycling', href: '#recognition', desc: 'Empathetic gamification UX system' },
         ]
@@ -91,7 +93,9 @@ const NAV_MENUS = {
       {
         title: 'Institutions',
         items: [
-          { name: 'LinkedIn Research Publication', href: 'https://www.linkedin.com/posts/rayhan-christian-57b4b5366_umj-machinelearning-semnaslit-activity-7388957462139289600-mkx0?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFrXr-8BtWV9T5Ny8reJdbHow993JQUTkuM', external: true },
+          { name: 'ESC 2026 LinkedIn Announcement', href: 'https://www.linkedin.com/posts/rayhan-christian-57b4b5366_ethicalai-algorithmicfairness-machinelearning-activity-7533796470576246784-89XV', external: true },
+          { name: 'SEMNASLIT LinkedIn Publication', href: 'https://www.linkedin.com/posts/rayhan-christian-57b4b5366_umj-machinelearning-semnaslit-activity-7388957462139289600-mkx0?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFrXr-8BtWV9T5Ny8reJdbHow993JQUTkuM', external: true },
+          { name: 'Universitas Sebelas Maret (UNS)', href: '#recognition' },
           { name: 'Universitas Muhammadiyah Jakarta', href: '#recognition' },
           { name: 'Universitas Ciputra Surabaya', href: '#recognition' },
         ]

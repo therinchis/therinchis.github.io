@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import { ArrowUpRight, ChevronLeft, ChevronRight, X, Layers } from 'lucide-react';
 import { motion } from 'motion/react';
 import { PROJECTS_DATA } from '../data/projectsData';
@@ -24,6 +24,26 @@ export default function Projects() {
   const heroProject = filteredProjects[0];
   const gridProjects = filteredProjects.slice(1);
 
+  const scrollToSlide = useCallback((index) => {
+    if (carouselTrackRef.current) {
+      const slideEl = carouselTrackRef.current.children[index];
+      if (slideEl) {
+        slideEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+    }
+  }, []);
+
+  const stepModalSlide = useCallback((delta) => {
+    if (!selectedProject || !selectedProject.galleryImages) return;
+    const total = selectedProject.galleryImages.length;
+    const nextIdx = (modalActiveSlide + delta + total) % total;
+    setModalActiveSlide(nextIdx);
+    scrollToSlide(nextIdx);
+  }, [selectedProject, modalActiveSlide, scrollToSlide]);
+
+  const handleModalPrev = useCallback(() => stepModalSlide(-1), [stepModalSlide]);
+  const handleModalNext = useCallback(() => stepModalSlide(1), [stepModalSlide]);
+
   // Keyboard navigation & body scroll lock for modal
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -45,36 +65,11 @@ export default function Projects() {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [selectedProject, modalActiveSlide]);
+  }, [selectedProject, handleModalPrev, handleModalNext]);
 
   const handleOpenProject = (project) => {
     setSelectedProject(project);
     setModalActiveSlide(0);
-  };
-
-  const handleModalPrev = () => {
-    if (!selectedProject || !selectedProject.galleryImages) return;
-    const total = selectedProject.galleryImages.length;
-    const nextIdx = (modalActiveSlide - 1 + total) % total;
-    setModalActiveSlide(nextIdx);
-    scrollToSlide(nextIdx);
-  };
-
-  const handleModalNext = () => {
-    if (!selectedProject || !selectedProject.galleryImages) return;
-    const total = selectedProject.galleryImages.length;
-    const nextIdx = (modalActiveSlide + 1) % total;
-    setModalActiveSlide(nextIdx);
-    scrollToSlide(nextIdx);
-  };
-
-  const scrollToSlide = (index) => {
-    if (carouselTrackRef.current) {
-      const slideEl = carouselTrackRef.current.children[index];
-      if (slideEl) {
-        slideEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-      }
-    }
   };
 
   return (

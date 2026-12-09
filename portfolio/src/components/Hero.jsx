@@ -57,7 +57,7 @@ export default function Hero() {
           {/* Bio Narrative & Genuine Meta Column */}
           <motion.div className="atelier-hero__grid" variants={itemVariants}>
             <p className="atelier-hero__bio">
-              Information Systems undergraduate at Universitas Pembangunan Jaya (Semester 4). I operate at the intersection of empirical research, empathetic human interface design, and clean frontend code, building digital artifacts with enduring typographic dignity.
+              Information Systems undergraduate at Universitas Pembangunan Jaya (Semester 5). I operate at the intersection of empirical research, empathetic human interface design, and clean frontend code, building digital artifacts with enduring typographic dignity.
             </p>
 
             <div className="atelier-hero__meta">
